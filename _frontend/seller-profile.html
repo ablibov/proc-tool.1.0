@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Profile - Pro Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0030c0, #00268d);
+    font-family: 'Nunito', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+  }
+
+  .profile-container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+  }
+
+  .side-panel {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 32px;
+    padding: 40px 30px;
+    text-align: center;
+    height: fit-content;
+    position: sticky;
+    top: 40px;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: url('https://img.freepik.com/free-vector/gradient-industrial-logo-template_23-2149346142.jpg') no-repeat center center;
+    background-size: cover;
+    margin: 0 auto 20px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .seller-name { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+  .seller-status { font-size: 14px; color: #00d4ff; margin-bottom: 25px; font-weight: 700; text-transform: uppercase; }
+
+  .stats-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-around;
+  }
+  .stat-item span { display: block; font-size: 12px; color: rgba(255,255,255,0.6); }
+  .stat-item b { font-size: 18px; }
+
+  .nav-menu { text-align: left; }
+  .nav-item {
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    display: block;
+    color: white;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.1); }
+  .nav-item.active { background: rgba(255,255,255,0.2); font-weight: 700; }
+
+  /* Правая панель: Списки */
+  .main-content {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 32px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .add-btn {
+    padding: 12px 20px;
+    background: #fff;
+    color: #0030c0;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .add-btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255,255,255,0.3); }
+
+  .project-list { display: flex; flex-direction: column; gap: 15px; }
+  
+  .project-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .project-item:hover { background: rgba(255, 255, 255, 0.12); }
+  .project-item img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; }
+  .project-info { flex-grow: 1; }
+  .project-info h4 { margin: 0 0 5px; font-size: 18px; }
+  .project-info p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.6); }
+  .project-price { font-weight: 700; color: #00d4ff; }
+
+  /* Модалки как в предыдущем примере */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+    display: none; justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal {
+    background: #fff; color: #333; width: 90%; max-width: 450px; 
+    border-radius: 28px; padding: 35px; position: relative;
+  }
+  .modal input, .modal textarea {
+    width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box;
+  }
+  .close-btn { position: absolute; top: 20px; right: 20px; font-size: 24px; cursor: pointer; color: #999; border:none; background:none; }
+
+  #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+  .toast { 
+    background: #fff; color: #333; padding: 15px 25px; border-radius: 15px; 
+    margin-bottom: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  }
+
+  @media (max-width: 850px) {
+    .profile-container { grid-template-columns: 1fr; }
+    .side-panel { position: relative; top: 0; }
+  }
+
+  @media (max-width: 768px) { html, body { background: red !important; } }
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<div class="profile-container">
+  <div class="side-panel">
+    <div class="avatar"></div>
+    <div class="seller-name">IronWorks Ltd.</div>
+    <div class="seller-status">Verified Seller</div>
+    
+    <div class="stats-box">
+      <div class="stat-item"><span>Deals</span><b>124</b></div>
+      <div class="stat-item"><span>Rating</span><b>4.9</b></div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active">My Inventory</a>
+      <a href="#" class="nav-item">Sales History</a>
+      <a href="#" class="nav-item">Messages</a>
+      <a href="index.html" class="nav-item">Sign Out</a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="content-header">
+      <h2 style="margin:0">Active Listings</h2>
+      <button class="add-btn" onclick="toggleModal('addModal', true)">+ Add Item</button>
+    </div>
+
+    <div class="project-list">
+      <div class="project-item" onclick="viewItem('Heavy Drill X5', '$2,400', 'Industrial grade drilling machine for hard rock surfaces.', 'https://img.freepik.com/free-photo/industrial-drill-bit-close-up_23-2148560942.jpg')">
+        <img src="https://img.freepik.com/free-photo/industrial-drill-bit-close-up_23-2148560942.jpg" alt="drill">
+        <div class="project-info">
+          <h4>Heavy Drill X5</h4>
+          <p>Category: Power Tools</p>
+        </div>
+        <div class="project-price">$2,400</div>
+      </div>
+
+      <div class="project-item" onclick="viewItem('Excavator Bucket', '$5,100', 'Standard 1.5 cubic meter bucket, reinforced steel.', 'https://img.freepik.com/free-photo/yellow-excavator-working-construction-site_23-2149151240.jpg')">
+        <img src="https://img.freepik.com/free-photo/yellow-excavator-working-construction-site_23-2149151240.jpg" alt="bucket">
+        <div class="project-info">
+          <h4>Excavator Bucket</h4>
+          <p>Category: Attachments</p>
+        </div>
+        <div class="project-price">$5,100</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <button class="close-btn" onclick="toggleModal('addModal', false)">&times;</button>
+    <h2 style="color:#0030c0">New Listing</h2>
+    <form id="addForm">
+      <input type="text" placeholder="Item Name" id="n_name" required>
+      <input type="number" placeholder="Price ($)" id="n_price" required>
+      <textarea placeholder="Technical details..." id="n_desc" rows="4"></textarea>
+      <button type="submit" class="add-btn" style="width:100%; background:#0030c0; color:#fff; margin-top:10px;">Submit for Review</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="infoModal">
+  <div class="modal" style="max-width: 500px;">
+    <button class="close-btn" onclick="toggleModal('infoModal', false)">&times;</button>
+    <img id="v_img" style="width:100%; height:200px; object-fit:cover; border-radius:15px; margin-bottom:15px;">
+    <h2 id="v_name" style="margin:0; color:#0030c0"></h2>
+    <p id="v_price" style="font-size:20px; font-weight:bold; color:#00d4ff; margin:10px 0;"></p>
+    <p id="v_desc" style="color:#666; line-height:1.6;"></p>
+  </div>
+</div>
+
+<script>
+  function toggleModal(id, show) {
+    document.getElementById(id).style.display = show ? 'flex' : 'none';
+  }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" style="border:none;background:none;cursor:pointer;font-size:20px;">&times;</button>`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => t.remove(), 5000);
+  }
+
+  function viewItem(name, price, desc, img) {
+    document.getElementById('v_name').innerText = name;
+    document.getElementById('v_price').innerText = price;
+    document.getElementById('v_desc').innerText = desc;
+    document.getElementById('v_img').src = img;
+    toggleModal('infoModal', true);
+  }
+
+  document.getElementById('addForm').onsubmit = function(e) {
+    e.preventDefault();
+    const name = document.getElementById('n_name').value;
+    showToast(`Success: "${name}" is waiting for moderation.`);
+    toggleModal('addModal', false);
+    this.reset();
+  }
+
+  window.onclick = function(e) {
+    if (e.target.className === 'modal-overlay') {
+      e.target.style.display = 'none';
+    }
+  }
+</script>
+
+</body>
+</html>

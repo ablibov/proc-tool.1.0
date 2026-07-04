@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Project - Pro Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0030c0, #00268d);
+    font-family: 'Nunito', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .form-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 32px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  p.subtitle {
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 30px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #00d4ff;
+    text-transform: uppercase;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: 0.3s;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #00d4ff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: #fff;
+    color: #0030c0;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .back-link:hover {
+    color: #fff;
+  }
+
+  #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+  .toast { 
+    background: #fff; color: #333; padding: 15px 25px; border-radius: 15px; 
+    margin-bottom: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .form-container { padding: 30px 20px; }
+    html, body { background: red !important; }
+  }
+  
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<div class="form-container">
+  <h2>New Project</h2>
+  <p class="subtitle">Enter the specifications to launch a new project.</p>
+
+  <form id="projectForm">
+    <div class="form-group">
+      <label>Project Name</label>
+      <input type="text" id="proj_name" placeholder="e.g. Pipeline Installation" required>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label>Project Type</label>
+        <select id="proj_type">
+          <option>Construction</option>
+          <option>Engineering</option>
+          <option>Maintenance</option>
+          <option>Procurement</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Estimated Budget ($)</label>
+        <input type="number" id="proj_budget" placeholder="10000" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Project Description</label>
+      <textarea id="proj_desc" rows="5" placeholder="Describe the scope of work, deadlines, and requirements..."></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Reference Image URL</label>
+        <input type="url" id="proj_img" placeholder="https://site.com/project-preview.jpg">
+    </div>
+
+    <button type="submit" class="btn-submit">Publish Project</button>
+  </form>
+
+  <a href="javascript:history.back()" class="back-link">← Cancel and Go Back</a>
+</div>
+
+<script>
+  function showToast(msg) {
+    const container = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" style="border:none;background:none;cursor:pointer;font-size:20px;">&times;</button>`;
+    container.appendChild(t);
+    setTimeout(() => { if(t.parentNode) t.remove(); }, 5000);
+  }
+
+  document.getElementById('projectForm').onsubmit = function(e) {
+    e.preventDefault();
+    const name = document.getElementById('proj_name').value;
+    
+    showToast(`Project "${name}" has been successfully created.`);
+    
+    this.reset();
+
+    setTimeout(() => {
+        window.history.back();
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

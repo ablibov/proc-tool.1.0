@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Tool</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0030c0, #00268d);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .blog {
+    width: 315px;
+    height: 100%;
+    background-color: white !important;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .welltxt {
+    color: white;
+    font-size: 48px;
+    font-weight: 400;
+    margin-bottom: 40px;
+
+    text-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.4),
+      0 4px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+  }
+
+  .glass-btn {
+    padding: 14px 28px;
+    font-size: 16px;
+    color: white;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.25);
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+    box-shadow:
+      0 8px 20px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -1px 0 rgba(255,255,255,0.1);
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(
+      120deg,
+      rgba(255,255,255,0.4),
+      rgba(255,255,255,0.1) 40%,
+      transparent 60%
+    );
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .glass-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.15);
+
+    box-shadow:
+      0 12px 30px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .glass-btn:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 4px 10px rgba(0,0,0,0.3),
+      inset 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+    @media (max-width: 768px) {
+    html, body {
+        background: red !important;
+    }
+
+    .welltxt {
+        text-align: center;
+        font-size: 25px;
+    }
+
+    .blog {
+        opacity: 0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="welltxt">Well... Where am I?!</h1>
+
+<div class="buttons">
+  <a style="text-decoration: none; color: white;" href="./seller-reg.html"><button class="glass-btn">I am Seller</button></a>
+  <a style="text-decoration: none; color: white;" href="./buyer-reg.html"><button class="glass-btn">I am Buyer</button></a>
+</div>
+
+<div class="blog">
+  <h1>Blog:</h1>
+  <div class="blogs" style="display: flex; flex-direction: column; gap: 15px; padding: 10px; overflow-y: auto; max-height: calc(100% - 80px);">
+    
+    <div class="post" style="padding: 15px; border-radius: 12px; background: #f0f4ff; border-left: 4px solid #0030c0;">
+      <h3 style="margin: 0 0 5px 0; color: #00268d; font-size: 18px;">Security Update</h3>
+      <p style="margin: 0; font-size: 14px; color: #444;">Enhanced Brute-force protection and Honeypot layers integrated into all entry points.</p>
+      <small style="color: #888; font-size: 11px;">20 MIN AGO</small>
+    </div>
+
+    <div class="post" style="padding: 15px; border-radius: 12px; background: #f0f4ff; border-left: 4px solid #0030c0;">
+      <h3 style="margin: 0 0 5px 0; color: #00268d; font-size: 18px;">New Features</h3>
+      <p style="margin: 0; font-size: 14px; color: #444;">Seller dashboard now includes real-time analytics and automated tool tracking.</p>
+      <small style="color: #888; font-size: 11px;">2 HOURS AGO</small>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

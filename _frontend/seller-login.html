@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Login - Pro Tool</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0030c0, #00268d);
+    font-family: 'Nunito', sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .main-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+
+  .image-side {
+    flex: 1.2;
+    background: url('https://www.travelandleisure.com/thmb/91pb8LbDAUwUN_11wATYjx5oF8Q=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/new-york-city-evening-NYCTG0221-52492d6ccab44f328a1c89f41ac02aea.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+  }
+
+  .image-side::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, rgba(0, 48, 192, 0.2), transparent);
+  }
+
+  .login-card {
+    flex: 1;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .title {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 30px;
+    font-size: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .hp-field {
+    display: none;
+    visibility: hidden;
+  }
+
+  label {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 8px;
+    margin-left: 5px;
+    font-size: 14px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
+
+  .footer-links {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+  }
+
+  .link:hover {
+    color: white;
+  }
+
+  #toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 300px;
+  }
+
+  .toast {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .toast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .toast-close {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @media (max-width: 850px) {
+    .image-side { display: none; }
+    .main-wrapper { max-width: 400px; }
+  }
+
+  @media (max-width: 768px) {
+    html, body { background: red !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<div class="main-wrapper">
+  <div class="image-side"></div>
+
+  <div class="login-card">
+    <h1 class="title">Welcome Back</h1>
+    <p class="subtitle">Please enter your details to login</p>
+    
+    <form id="loginForm">
+      <div class="hp-field">
+        <input type="text" id="username_hp" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="email@example.com" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">Sign In</button>
+    </form>
+
+    <div class="footer-links">
+      <a href="seller-reg.html" class="link">Don't have an account? Register</a>
+      <a href="seller-forpass.html" class="link">Forget Password?</a>
+      <a href="index.html" class="link">← Back to main</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const btn = document.getElementById('submitBtn');
+  const toastContainer = document.getElementById('toast-container');
+  
+  let loginAttempts = 0;
+  const MAX_ATTEMPTS = 3;
+
+  function showToast(title, message) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+      <div class="toast-header">
+        <span>${title}</span>
+        <button class="toast-close">&times;</button>
+      </div>
+      <div class="toast-body">${message}</div>
+    `;
+
+    toastContainer.appendChild(toast);
+    toast.querySelector('.toast-close').onclick = () => toast.remove();
+
+    setTimeout(() => {
+      if (toast) {
+        toast.style.transition = '0.3s';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }
+    }, 5000);
+  }
+
+  function sanitize(str) {
+    const temp = document.createElement('div');
+    temp.textContent = str;
+    return temp.innerHTML;
+  }
+
+  form.onsubmit = function(e) {
+    e.preventDefault();
+    
+    const botCheck = document.getElementById('username_hp').value;
+    if (botCheck) {
+      console.warn("Bot detected.");
+      return;
+    }
+
+    const email = sanitize(document.getElementById('email').value);
+    const pass = document.getElementById('password').value;
+
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      showToast('Input Error', 'Invalid email format. Please check again.');
+      return;
+    }
+
+    if (pass.length < 8) {
+      showToast('Security Alert', 'Insecure password detected. Minimum 8 characters.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Security Check...';
+
+    setTimeout(() => {
+      loginAttempts++;
+      
+      if (loginAttempts >= MAX_ATTEMPTS) {
+        showToast('Account Locked', 'Too many failed attempts. Login disabled for 30 seconds.');
+        btn.innerText = 'Locked';
+        
+        setTimeout(() => {
+          loginAttempts = 0;
+          btn.disabled = false;
+          btn.innerText = 'Sign In';
+          showToast('Security', 'You can try to login again.');
+        }, 30000);
+        
+      } else {
+        showToast('Auth Failed', `Invalid email or password. Attempt ${loginAttempts} of ${MAX_ATTEMPTS}`);
+        btn.disabled = false;
+        btn.innerText = 'Sign In';
+      }
+    }, 1200);
+  };
+</script>
+
+</body>
+</html>

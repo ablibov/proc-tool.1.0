@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Project Request - Pro Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #00d4ff;
+    --glass: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.2);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0030c0, #00268d);
+    font-family: 'Nunito', sans-serif;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Main Glass Wrapper */
+  .main-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-radius: 32px;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    box-sizing: border-box;
+  }
+
+  .title { font-size: 32px; font-weight: 700; margin: 0 0 5px 0; }
+  .subtitle { color: rgba(255, 255, 255, 0.6); margin-bottom: 30px; font-size: 14px; }
+
+  /* Grid Layout */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .full-width { grid-column: span 3; }
+
+  .form-group label {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); }
+
+  /* Table Styles */
+  .inventory-header {
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: block;
+  }
+
+  .table-scroll {
+    max-height: 380px;
+    overflow-y: auto;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+  }
+
+  .table-scroll::-webkit-scrollbar { width: 6px; }
+  .table-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  
+  th {
+    position: sticky; top: 0;
+    background: rgba(0, 48, 192, 0.95);
+    padding: 15px;
+    text-align: left;
+    font-size: 12px;
+    z-index: 5;
+  }
+
+  td { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+
+  .item-box { display: flex; align-items: center; gap: 12px; }
+  .item-box img { width: 35px; height: 35px; border-radius: 8px; background: white; }
+
+  /* Quantity Control */
+  .qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 10px;
+    border-radius: 10px;
+    width: fit-content;
+  }
+  .q-btn { background: none; border: none; color: white; cursor: pointer; font-weight: bold; padding: 0 5px; transition: 0.2s; }
+  .q-btn:hover { color: var(--primary); transform: scale(1.2); }
+
+  /* Glass Button */
+  .glass-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    font-size: 18px;
+    color: white;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-weight: 700;
+  }
+
+  .glass-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.25); }
+
+  /* Toast */
+  #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+  .toast {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease-out;
+  }
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  
+  @media (max-width: 768px) {
+    html, body { background: red !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<div class="main-wrapper">
+  <h1 class="title">New Project Request</h1>
+  <p class="subtitle">Enter details and select items from your inventory</p>
+
+  <form onsubmit="return handleForm(event)">
+    <div class="form-grid">
+      <div class="form-group full-width">
+        <label>Project Title</label>
+        <input type="text" placeholder="e.g. Skyline Tower Materials Supply">
+      </div>
+      <div class="form-group">
+        <label>Proposed Budget ($)</label>
+        <input type="text" placeholder="45,000">
+      </div>
+      <div class="form-group">
+        <label>Supply Deadline</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Region</label>
+        <input type="text" placeholder="North District">
+      </div>
+    </div>
+
+    <span class="inventory-header">Your Stock List</span>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>√</th>
+            <th>Product Name</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?1">Concrete M300</div></td><td>$100</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>50</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$5,000</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?2">Red Bricks</div></td><td>$0.5</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>1000</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$500</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?3">Steel Rods</div></td><td>$1200</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>5</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$6,000</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?4">Cement Bags</div></td><td>$9</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>200</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$1,800</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?5">Sand Wash</div></td><td>$40</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>10</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$400</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?6">Timber Board</div></td><td>$15</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>100</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$1,500</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?7">Glass Panel</div></td><td>$250</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>20</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$5,000</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?8">Roofing Tile</div></td><td>$2</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>500</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$1,000</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?9">PVC Pipe</div></td><td>$12</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>80</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$960</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?10">Insulation</div></td><td>$65</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>15</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$975</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?11">Electric Wire</div></td><td>$95</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>10</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$950</td></tr>
+          <tr><td><input type="checkbox"></td><td><div class="item-box"><img src="https://picsum.photos/50/50?12">Floor Tile</div></td><td>$30</td><td><div class="qty-ctrl"><button class="q-btn" onclick="btnAnim(this)">-</button><span>60</span><button class="q-btn" onclick="btnAnim(this)">+</button></div></td><td style="color:var(--primary)">$1,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button type="submit" class="glass-btn" id="submitBtn">Submit Request</button>
+  </form>
+</div>
+
+<script>
+  // Только анимации и тост
+  function btnAnim(btn) {
+    btn.style.transform = 'scale(1.4)';
+    setTimeout(() => { btn.style.transform = 'scale(1)'; }, 150);
+  }
+
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.innerText = 'Publishing...';
+    
+    // Показ тоста
+    const container = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<strong>System:</strong> Project Request Sent!`;
+    container.appendChild(t);
+
+    setTimeout(() => {
+      window.history.back();
+    }, 2000);
+    return false;
+  }
+</script>
+
+</body>
+</html>
